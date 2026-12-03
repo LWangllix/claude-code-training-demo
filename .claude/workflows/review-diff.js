@@ -40,12 +40,12 @@ const LENSES = [
 const reviewed = await pipeline(
   LENSES,
   (lens) => agent(
-    `Run git diff and read the changed files whole. ${lens.ask} Report at most 3 findings, each with file, line, the claim and a concrete failure scenario. Do not edit files.`,
+    `Run git diff and read the changed files whole. ${lens.ask} Report at most 3 findings, each with file, line, the claim and a concrete failure scenario. Only read: git diff, Read and Grep. Do not run other commands or write files.`,
     { label: `review:${lens.key}`, phase: 'Review', schema: FINDINGS },
   ),
   (review, lens) => parallel((review?.findings ?? []).map((finding) => () =>
     agent(
-      `Try to refute this finding against the real code and data. Default to refuted=true if you cannot show the failure.\n${JSON.stringify(finding)}`,
+      `Try to refute this finding against the real code and data. Only read them with Read and Grep: do not run commands or write files. Default to refuted=true if you cannot show the failure.\n${JSON.stringify(finding)}`,
       { label: `verify:${lens.key}`, phase: 'Verify', schema: VERDICT },
     ).then((verdict) => ({ ...finding, lens: lens.key, verdict })))),
 )
