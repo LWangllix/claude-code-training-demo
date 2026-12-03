@@ -12,6 +12,7 @@ CASES = [
     ("guard.py", {"tool_input": {"command": "git push origin my-feature"}}, 0),
     ("guard.py", {"tool_input": {"command": "ls src"}}, 0),
     ("guard.py", {"tool_input": {"command": "wc -c key.p*"}}, 0),
+    ("guard.py", {"tool_input": {"command": "wc -c key.p*", "description": "Size of key.pem"}}, 0),
     ("check.py", {"tool_input": {"file_path": "README.md"}}, 0),
     ("check.py", {"tool_input": {"file_path": "src/api.ts"}}, 0),
     ("done.py", {"stop_hook_active": True}, 0),

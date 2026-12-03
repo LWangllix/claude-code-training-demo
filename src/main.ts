@@ -4,7 +4,8 @@ import { loadInspections } from './inspections.ts';
 import { summaryPage } from './reports/summary.ts';
 import { findUser } from './users.ts';
 
-const BASE = 'http://localhost:4100';
+const PORT = Number(process.env.PORT ?? 4100);
+const BASE = `http://localhost:${PORT}`;
 const ITEM = /^\/inspections\/([\w-]+)$/;
 
 const route = (req: IncomingMessage, url: URL): Reply => {
@@ -27,4 +28,4 @@ const handle = (req: IncomingMessage, res: ServerResponse): void => {
   res.end(`${JSON.stringify(reply.body)}\n`);
 };
 
-createServer(handle).listen(4100, '127.0.0.1', () => console.log(BASE));
+createServer(handle).listen(PORT, '127.0.0.1', () => console.log(BASE));
