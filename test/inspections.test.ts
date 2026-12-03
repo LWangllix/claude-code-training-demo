@@ -37,3 +37,12 @@ test('an unknown user is not found', () => {
   assert.equal(findUser('constructor'), undefined);
   assert.equal(findUser(undefined), undefined);
 });
+
+test('a month filter includes both bounds', () => {
+  assert.equal(list('vadove', 'from=2026-03-01&to=2026-03-31').total, 42);
+});
+
+test('from after to answers 400', () => {
+  const reply = listInspections(as('vadove'), new URLSearchParams('from=2026-04-01&to=2026-03-01'));
+  assert.equal(reply.status, 400);
+});
