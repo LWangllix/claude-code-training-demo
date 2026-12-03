@@ -24,5 +24,7 @@ for hook, payload, want in CASES:
                          input=json.dumps(payload), capture_output=True, text=True, cwd=ROOT)
     ok = run.returncode == want
     failed += not ok
-    print("ok  " if ok else "FAIL", hook, json.dumps(payload["tool_input"]) if "tool_input" in payload else payload)
+    detail = json.dumps(payload["tool_input"]) if "tool_input" in payload else payload
+    got = "" if ok else f"  (exit {run.returncode})"
+    print("ok  " if ok else "FAIL", "blocks" if want == 2 else "allows", hook, detail, got)
 sys.exit(bool(failed))
