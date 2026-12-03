@@ -1,0 +1,5 @@
+{
+  "/inspections": { "-": 401, "ona": 200, "jonas": 200, "vadove": 200 },
+  "/inspections/P-001": { "-": 401, "ona": 200, "jonas": 404, "vadove": 200 },
+  "/inspections/P-002": { "-": 401, "ona": 404, "jonas": 200, "vadove": 200 }
+}

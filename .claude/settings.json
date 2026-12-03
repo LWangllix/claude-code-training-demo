@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test)",
+      "Bash(npm run typecheck)",
+      "Bash(node scripts/role-matrix.mjs)"
+    ],
+    "deny": [
+      "Read(./**/*.pem)",
+      "Read(./.env)",
+      "Edit(./.claude/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [{ "matcher": "Bash|Read|Grep", "hooks": [{
+      "type": "command", "onFailure": "block",
+      "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard.py" }] }],
+    "PostToolUse": [{ "matcher": "Edit|Write", "hooks": [{
+      "type": "command",
+      "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check.py" }] }],
+    "Stop": [{ "hooks": [{
+      "type": "command",
+      "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/done.py" }] }]
+  }
+}
