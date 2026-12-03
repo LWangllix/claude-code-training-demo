@@ -1,0 +1,2 @@
+Kas gali sugriūti nuo šito pakeitimo? Išvardink tris dalykus.
+Prie kiekvieno pasakyk, kuris esamas testas tai pagautų, arba kad tokio nėra.

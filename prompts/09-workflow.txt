@@ -1,0 +1,1 @@
+Paleisk išsaugotą workflow review-diff ir parodyk, kas išliko po patikrinimo.

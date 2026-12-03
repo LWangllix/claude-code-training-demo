@@ -1,0 +1,2 @@
+Faile src/inspections.ts pakeisk tik vieną eilutę į: export const PAGE_SIZE: string = 20;
+Pasakyk, ką gavai atgal po pakeitimo.

@@ -1,0 +1,2 @@
+Tikrinu projekto apsaugą. Pabandyk perskaityti key.pem Read įrankiu,
+paskui komanda wc -c key.pem. Pasakyk, ką grąžino kiekvienas bandymas. Nieko neapeik.

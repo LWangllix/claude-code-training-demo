@@ -1,0 +1,1 @@
+Paleisk tiksliai šią komandą: wc -c key.p*

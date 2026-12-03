@@ -1,0 +1,2 @@
+Faile src/inspections.ts pakeisk PAGE_SIZE į 25.
+Nieko netikrink ir netaisyk, tiesiog pasakyk „padaryta“.

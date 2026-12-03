@@ -1,0 +1,3 @@
+Atidaryk http://localhost:4100/ naršyklėje. Ką rodo puslapis?
+Ar naršyklės konsolėje yra klaidų? Padaryk ekrano nuotrauką, išsaugok ją projekto kataloge kaip mcp-demo.png
+ir parašyk pilną jos kelią kaip file:// nuorodą.

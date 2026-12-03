@@ -1,0 +1,2 @@
+Paleisk node scripts/role-matrix.mjs. Pataisyk tai, ką rodo FAIL langeliai,
+pridėk testą kiekvienai rolei ir parodyk lentelę dar kartą.

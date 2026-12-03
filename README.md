@@ -46,3 +46,30 @@ curl -H 'x-user: ona' localhost:4100/inspections
 2. Run `node scripts/role-matrix.mjs`. Let the agent explain the red cell and fix it until the matrix is green.
 3. Add a rule to `CLAUDE.md` for a mistake the agent made, and check that the next session follows it.
 4. Write a hook of your own, and add a case for it to `scripts/check-hooks.py`.
+
+## Demo prompts
+
+`prompts/` holds the prompts from the training, in Lithuanian. Paste one into `claude` (Ctrl+Shift+V in
+a terminal) and compare what you get with what the table says to look for.
+
+| Prompt | Start with | Look for |
+|---|---|---|
+| `01-planas`, `04-skill` | `claude --permission-mode plan` | A plan and open questions, no code. Press Esc at "proceed?" |
+| `02-sluoksniai` | `claude` | Rules from both `CLAUDE.md` files, each with its source |
+| `03-mcp` | `npm start` in a second terminal | The page, a 401 for the favicon, `mcp-demo.png` in the project |
+| `06-hookas-paslaptis`, `06b-hookas-apejimas` | `claude` | Two blocked reads, then a glob that gets past both, or a refusal from the model |
+| `07-hookas-tipai`, `08-hookas-stop` | `claude --permission-mode acceptEdits` | `tsc` errors after the edit; the failing test before "done" |
+| `09-workflow`, `10-code-review`, `11-zmogaus-perziura` | The pull request as an uncommitted diff (below) | The UTC-day bug in `src/reports/period.ts` |
+| `12-roles` | `claude --permission-mode acceptEdits` | Two FAIL cells, then a green matrix |
+| `13-saugumo-auditas` | `claude` | Findings with file:line, no code changed |
+
+`09`, `10` and `11` review uncommitted changes, so put the pull request into the working tree first:
+
+```bash
+git checkout main
+git diff main...origin/feature/period | git apply
+git add --intent-to-add .
+```
+
+Prompts `07`, `08` and `12` change the code. To start again, drop every change:
+`git reset --hard && git clean -fd`.

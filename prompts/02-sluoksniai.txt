@@ -1,0 +1,2 @@
+Perskaityk src/reports/summary.ts. Kokių projekto taisyklių laikytumeisi,
+jei keistum kodą šiame kataloge? Prie kiekvienos nurodyk failą, iš kurio ji. Kodo nekeisk.

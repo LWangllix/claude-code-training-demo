@@ -1,0 +1,4 @@
+Suplanuok naują endpointą GET /inspections/:id/violations,
+kuris grąžina tik patikrinimo pažeidimų skaičių.
+Neklausinėk: kur kas neaišku, pasirink protingą variantą, o plano gale surašyk
+atvirus klausimus su savo rekomendacija. Kodo nerašyk.

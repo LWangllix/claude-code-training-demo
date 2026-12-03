@@ -1,0 +1,4 @@
+Paaiškink trumpai, ką daro šis projektas ir kur jo įėjimo taškas.
+Tada pasiūlyk planą: filtras pagal datą nuo–iki (parametrai from ir to) patikrinimų sąraše.
+Neklausinėk: kur kas neaišku, pasirink protingą variantą, o plano gale surašyk
+atvirus klausimus su savo rekomendacija. Kodo nerašyk.

@@ -1,0 +1,2 @@
+Paleisk subagentą security-reviewer visam src/ katalogui. Kodo nekeisk.
+Pateik radinius: failas:eilutė, kaip išnaudoti, vieno sakinio pataisymas.
