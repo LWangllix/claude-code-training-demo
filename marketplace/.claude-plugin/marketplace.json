@@ -1,0 +1,11 @@
+{
+  "name": "vmvt-demo",
+  "owner": { "name": "Demo team" },
+  "plugins": [
+    {
+      "name": "team-basics",
+      "source": "./plugins/team-basics",
+      "description": "The team's shared PR description skill and security reviewer"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Prieš: uždėk PR kaip neužfiksuotus pakeitimus (README, skyrius „Demo prompts“), kad būtų ką aprašyti.
+
+Terminale, projekto kataloge:
+  claude plugin marketplace add ./marketplace --scope project
+  claude plugin install team-basics@vmvt-demo --scope project
+Pažiūrėk, ką jos įrašė į .claude/settings.json: extraKnownMarketplaces ir enabledPlugins.
+
+Tada paleisk claude ir įvesk:
+/team-basics:pr-description

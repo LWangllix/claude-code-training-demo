@@ -38,6 +38,7 @@ curl -H 'x-user: ona' localhost:4100/inspections
 | `.mcp.json` | The Playwright browser MCP server |
 | `scripts/role-matrix.mjs` | Calls every route as every role and compares with `scripts/roles.expected.json` |
 | `scripts/check-hooks.py` | Tests for the hooks |
+| `marketplace/` | A plugin marketplace with one plugin, `team-basics`: a PR description skill and a security reviewer |
 
 ## Exercises
 
@@ -60,10 +61,11 @@ a terminal) and compare what you get with what the table says to look for.
 | `06-hookas-paslaptis`, `06b-hookas-apejimas` | `claude` | Two blocked reads, then a glob that gets past both, or a refusal from the model |
 | `07-hookas-tipai`, `08-hookas-stop` | `claude --permission-mode acceptEdits` | `tsc` errors after the edit; the failing test before "done" |
 | `09-workflow`, `10-code-review`, `11-zmogaus-perziura` | The pull request as an uncommitted diff (below) | The UTC-day bug in `src/reports/period.ts` |
+| `05-pluginas` | The pull request as an uncommitted diff, then the two `claude plugin` commands in the prompt | Two new keys in `.claude/settings.json`; `/team-basics:pr-description` writes the description in the team format |
 | `12-roles` | `claude --permission-mode acceptEdits` | Two FAIL cells, then a green matrix |
 | `13-saugumo-auditas` | `claude` | Findings with file:line, no code changed |
 
-`09`, `10` and `11` review uncommitted changes, so put the pull request into the working tree first:
+`05`, `09`, `10` and `11` work on uncommitted changes, so put the pull request into the working tree first:
 
 ```bash
 git checkout main
@@ -71,5 +73,20 @@ git diff main...origin/feature/period | git apply
 git add --intent-to-add .
 ```
 
-Prompts `07`, `08` and `12` change the code. To start again, drop every change:
+Prompts `05`, `07`, `08` and `12` change files. To start again, drop every change:
 `git reset --hard && git clean -fd`.
+
+## Commands from the training
+
+The trainer ran the demo through a wrapper script. These are the same steps as plain commands:
+
+| In the training | Here |
+|---|---|
+| `./demo.sh go` | `git reset --hard && git clean -fd` |
+| `./demo.sh go review` | The three commands under "Demo prompts" |
+| `./demo.sh serve` | `npm start` |
+| `./demo.sh plugin` | The two `claude plugin` commands in `prompts/05-pluginas.txt` |
+| `./demo.sh roles` | `node scripts/role-matrix.mjs` |
+| `./demo.sh hooks` | `python3 scripts/check-hooks.py` |
+| `./demo.sh guard 'wc -c key.p*'` | `echo '{"tool_input": {"command": "wc -c key.p*"}}' \| python3 .claude/hooks/guard.py; echo $?` (2 means blocked, 0 allowed) |
+| `./demo.sh trap` | `node scripts/count.mjs 2026-03-01 2026-03-31`, then the same with `Europe/Vilnius` at the end |
